@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercícios JavaScript - IF/ELSE</title>
+    <!-- Carrega o Tailwind CSS para estilos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilo para a fonte Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Adiciona uma fonte do Google */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white shadow-2xl rounded-2xl max-w-2xl w-full overflow-hidden">
+        
+        <!-- Cabeçalho -->
+        <header class="bg-gray-50 p-6 border-b border-gray-200">
+            <h1 class="text-3xl font-bold text-center text-blue-600">
+                Seletor de Exercícios
+            </h1>
+            <p class="text-center text-gray-600 mt-1">
+                Escolha um exercício abaixo para testar.
+            </p>
+        </header>
+
+        <!-- Botões de Navegação -->
+        <nav class="flex justify-center items-center p-4 space-x-2 md:space-x-4 bg-white border-b border-gray-200 flex-wrap">
+            <button id="btnEx1" class="nav-btn flex-1 md:flex-none py-2 px-5 rounded-lg font-medium transition-all duration-300">
+                Aposentadoria
+            </button>
+            <button id="btnEx2" class="nav-btn flex-1 md:flex-none py-2 px-5 rounded-lg font-medium transition-all duration-300">
+                Login
+            </button>
+            <button id="btnEx3" class="nav-btn flex-1 md:flex-none py-2 px-5 rounded-lg font-medium transition-all duration-300">
+                Calculadora IMC
+            </button>
+        </nav>
+
+        <!-- Container dos Painéis de Exercício -->
+        <div class="p-6 md:p-8">
+
+            <!-- ============================================================= -->
+            <!-- PAINEL 1: APOSENTADORIA -->
+            <!-- ============================================================= -->
+            <div id="panelEx1" class="exercise-panel hidden">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Elegibilidade para Aposentadoria</h2>
+                <form id="formEx1" class="space-y-4">
+                    <div>
+                        <label for="idade" class="block text-sm font-medium text-gray-700 mb-1">Sua idade:</label>
+                        <input type="number" id="idade" placeholder="Ex: 65" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                    </div>
+                    <div>
+                        <label for="contribuicao" class="block text-sm font-medium text-gray-700 mb-1">Tempo de contribuição (em anos):</label>
+                        <input type="number" id="contribuicao" placeholder="Ex: 30" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-all duration-300 shadow-md">
+                        Verificar
+                    </button>
+                </form>
+                <!-- Div para exibir o resultado -->
+                <div id="resultadoEx1" class="mt-4 p-4 rounded-lg text-center font-medium text-lg hidden"></div>
+            </div>
+
+            <!-- ============================================================= -->
+            <!-- PAINEL 2: LOGIN -->
+            <!-- ============================================================= -->
+            <div id="panelEx2" class="exercise-panel hidden">
+                
+                <!-- Formulário de Login -->
+                <form id="formEx2" class="space-y-4">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">Verificação de Usuário e Senha</h2>
+                    <div>
+                        <label for="usuario" class="block text-sm font-medium text-gray-700 mb-1">Usuário (Seu Nome):</label>
+                        <input type="text" id="usuario" placeholder="Digite 'Seu Nome'" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                    </div>
+                    <div>
+                        <label for="senha" class="block text-sm font-medium text-gray-700 mb-1">Senha (Seu Sobrenome 123):</label>
+                        <input type="password" id="senha" placeholder="Digite 'Seu Sobrenome 123'" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                    </div>
+                    <!-- Div para exibir erro -->
+                    <div id="resultadoEx2" class="text-red-600 font-medium text-sm hidden"></div>
+                    <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition-all duration-300 shadow-md">
+                        Entrar
+                    </button>
+                </form>
+
+                <!-- "Página" de Sucesso do Login -->
+                <div id="loginSuccessPage" class="hidden text-center">
+                    <h2 class="text-3xl font-bold text-green-600">Login bem-sucedido!</h2>
+                    <p class="text-gray-700 mt-2 text-lg">Você foi autenticado com sucesso.</p>
+                    <button id="btnLogout" class="mt-6 bg-gray-500 text-white py-2 px-6 rounded-lg font-semibold hover:bg-gray-600 transition-all duration-300">
+                        Sair
+                    </button>
+                </div>
+            </div>
+
+            <!-- ============================================================= -->
+            <!-- PAINEL 3: CALCULADORA IMC -->
+            <!-- ============================================================= -->
+            <div id="panelEx3" class="exercise-panel hidden">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Calculadora de IMC</h2>
+                <form id="formEx3" class="space-y-4">
+                    <div>
+                        <label for="altura" class="block text-sm font-medium text-gray-700 mb-1">Sua altura (em metros):</label>
+                        <input type="number" step="0.01" id="altura" placeholder="Ex: 1.75" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                    </div>
+                    <div>
+                        <label for="peso" class="block text-sm font-medium text-gray-700 mb-1">Seu peso (em kg):</label>
+                        <input type="number" step="0.1" id="peso" placeholder="Ex: 70.5" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-all duration-300 shadow-md">
+                        Calcular IMC
+                    </button>
+                </form>
+                <!-- Div para exibir o resultado -->
+                <div id="resultadoEx3" class="mt-4 p-4 rounded-lg text-center font-medium text-lg hidden"></div>
+
+                <!-- Tabela de Classificação do IMC -->
+                <div class="mt-6">
+                    <h3 class="font-semibold text-gray-700 mb-2">Classificação do IMC para adultos:</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full text-left text-sm border border-gray-200 rounded-lg">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="p-3 font-medium border-b">Classificação</th>
+                                    <th class="p-3 font-medium border-b">IMC</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white">
+                                <tr>
+                                    <td class="p-3 border-b">Abaixo do peso</td>
+                                    <td class="p-3 border-b">Menor que 18,5</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 border-b">Peso normal</td>
+                                    <td class="p-3 border-b">18,5 a 24,9</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 border-b">Sobrepeso</td>
+                                    <td class="p-3 border-b">25 a 29,9</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 border-b">Obesidade grau I</td>
+                                    <td class="p-3 border-b">30 a 34,9</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 border-b">Obesidade grau II</td>
+                                    <td class="p-3 border-b">35 a 39,9</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3">Obesidade grau III (mórbida)</td>
+                                    <td class="p-3">Maior que 40</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Aguarda o documento HTML ser completamente carregado
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- SELEÇÃO DOS ELEMENTOS ---
+            
+            // Botões de Navegação
+            const btnEx1 = document.getElementById('btnEx1');
+            const btnEx2 = document.getElementById('btnEx2');
+            const btnEx3 = document.getElementById('btnEx3');
+            const navButtons = [btnEx1, btnEx2, btnEx3];
+
+            // Painéis de Conteúdo
+            const panelEx1 = document.getElementById('panelEx1');
+            const panelEx2 = document.getElementById('panelEx2');
+            const panelEx3 = document.getElementById('panelEx3');
+            const panels = [panelEx1, panelEx2, panelEx3];
+
+            // Elementos Ex1: Aposentadoria
+            const formEx1 = document.getElementById('formEx1');
+            const idadeInput = document.getElementById('idade');
+            const contribuicaoInput = document.getElementById('contribuicao');
+            const resultadoEx1 = document.getElementById('resultadoEx1');
+
+            // Elementos Ex2: Login
+            const formEx2 = document.getElementById('formEx2');
+            const usuarioInput = document.getElementById('usuario');
+            const senhaInput = document.getElementById('senha');
+            const resultadoEx2 = document.getElementById('resultadoEx2');
+            const loginSuccessPage = document.getElementById('loginSuccessPage');
+            const btnLogout = document.getElementById('btnLogout');
+
+            // Elementos Ex3: IMC
+            const formEx3 = document.getElementById('formEx3');
+            const alturaInput = document.getElementById('altura');
+            const pesoInput = document.getElementById('peso');
+            const resultadoEx3 = document.getElementById('resultadoEx3');
+
+
+            // --- FUNÇÃO DE NAVEGAÇÃO ---
+            
+            /**
+             * Mostra um painel de exercício específico e atualiza os botões.
+             * @param {string} panelId - O ID do painel a ser mostrado (ex: 'panelEx1')
+             * @param {HTMLElement} activeButton - O elemento do botão que foi clicado.
+             */
+            function showPanel(panelId, activeButton) {
+                // Esconde todos os painéis
+                panels.forEach(panel => {
+                    panel.classList.add('hidden');
+                });
+                
+                // Remove o estilo ativo de todos os botões
+                navButtons.forEach(btn => {
+                    btn.classList.remove('bg-blue-600', 'text-white', 'shadow-md');
+                    btn.classList.add('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+                });
+
+                // Mostra o painel selecionado
+                const panelToShow = document.getElementById(panelId);
+                if (panelToShow) {
+                    panelToShow.classList.remove('hidden');
+                }
+
+                // Adiciona o estilo ativo ao botão clicado
+                if (activeButton) {
+                    activeButton.classList.add('bg-blue-600', 'text-white', 'shadow-md');
+                    activeButton.classList.remove('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+                }
+            }
+
+            // --- LÓGICA EXERCÍCIO 1: APOSENTADORIA ---
+            formEx1.addEventListener('submit', (e) => {
+                e.preventDefault(); // Impede o envio do formulário
+
+                const idade = parseInt(idadeInput.value);
+                const contribuicao = parseInt(contribuicaoInput.value);
+                
+                // Limpa classes de cor anteriores
+                resultadoEx1.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+
+                if (isNaN(idade) || isNaN(contribuicao)) {
+                    resultadoEx1.innerHTML = 'Por favor, insira valores válidos.';
+                    resultadoEx1.classList.add('bg-red-100', 'text-red-800');
+                } else if (idade >= 65 || contribuicao >= 30) {
+                    // Usa o operador OU (||)
+                    resultadoEx1.innerHTML = 'Você pode se aposentar.';
+                    resultadoEx1.classList.add('bg-green-100', 'text-green-800');
+                } else {
+                    resultadoEx1.innerHTML = 'Você ainda não pode se aposentar.';
+                    resultadoEx1.classList.add('bg-red-100', 'text-red-800');
+                }
+                
+                resultadoEx1.classList.remove('hidden');
+            });
+
+
+            // --- LÓGICA EXERCÍCIO 2: LOGIN ---
+            formEx2.addEventListener('submit', (e) => {
+                e.preventDefault(); // Impede o envio do formulário
+
+                const usuario = usuarioInput.value;
+                const senha = senhaInput.value;
+                
+                const usuarioCorreto = "Seu Nome";
+                const senhaCorreta = "Seu Sobrenome 123";
+
+                // Usa o operador E (&&)
+                if (usuario === usuarioCorreto && senha === senhaCorreta) {
+                    // Sucesso: Esconde o formulário e mostra a "página" de sucesso
+                    formEx2.classList.add('hidden');
+                    loginSuccessPage.classList.remove('hidden');
+                    resultadoEx2.classList.add('hidden'); // Esconde msg de erro se estiver visível
+                } else {
+                    // Falha: Mostra a mensagem de erro
+                    resultadoEx2.innerHTML = 'Erro: usuário ou senha inválidos.';
+                    resultadoEx2.classList.remove('hidden');
+                }
+            });
+
+            // Lógica do botão "Sair" para reexibir o formulário de login
+            btnLogout.addEventListener('click', () => {
+                loginSuccessPage.classList.add('hidden');
+                formEx2.classList.remove('hidden');
+                usuarioInput.value = ''; // Limpa os campos
+                senhaInput.value = '';
+            });
+
+
+            // --- LÓGICA EXERCÍCIO 3: IMC ---
+            formEx3.addEventListener('submit', (e) => {
+                e.preventDefault(); // Impede o envio do formulário
+
+                const altura = parseFloat(alturaInput.value);
+                const peso = parseFloat(pesoInput.value);
+
+                // Limpa classes de cor anteriores
+                resultadoEx3.classList.remove('hidden', 'bg-blue-100', 'text-blue-800', 'bg-green-100', 'text-green-800', 'bg-yellow-100', 'text-yellow-800', 'bg-red-100', 'text-red-800', 'bg-red-200', 'text-red-900');
+
+                if (isNaN(altura) || isNaN(peso) || altura <= 0 || peso <= 0) {
+                    resultadoEx3.innerHTML = 'Por favor, insira valores válidos para altura e peso.';
+                    resultadoEx3.classList.add('bg-red-100', 'text-red-800');
+                } else {
+                    const imc = peso / (altura * altura);
+                    const imcFormatado = imc.toFixed(2); // Formata para 2 casas decimais
+                    let classificacao = '';
+                    let corClasse = '';
+
+                    if (imc < 18.5) {
+                        classificacao = 'Abaixo do peso';
+                        corClasse = 'bg-blue-100 text-blue-800';
+                    } else if (imc < 25) { // 18.5 a 24.9
+                        classificacao = 'Peso normal';
+                        corClasse = 'bg-green-100 text-green-800';
+                    } else if (imc < 30) { // 25 a 29.9
+                        classificacao = 'Sobrepeso';
+                        corClasse = 'bg-yellow-100 text-yellow-800';
+                    } else if (imc < 35) { // 30 a 34.9
+                        classificacao = 'Obesidade grau I';
+                        corClasse = 'bg-red-100 text-red-800';
+                    } else if (imc < 40) { // 35 a 39.9
+                        classificacao = 'Obesidade grau II';
+                        corClasse = 'bg-red-100 text-red-800';
+                    } else { // Maior que 40
+                        classificacao = 'Obesidade grau III (mórbida)';
+                        corClasse = 'bg-red-200 text-red-900';
+                    }
+                    
+                    resultadoEx3.innerHTML = `Seu IMC é <strong>${imcFormatado}</strong>. <br> Classificação: <strong>${classificacao}</strong>.`;
+                    resultadoEx3.classList.add(corClasse);
+                }
+                
+                resultadoEx3.classList.remove('hidden');
+            });
+
+
+            // --- EVENT LISTENERS DA NAVEGAÇÃO ---
+            btnEx1.addEventListener('click', () => showPanel('panelEx1', btnEx1));
+            btnEx2.addEventListener('click', () => showPanel('panelEx2', btnEx2));
+            btnEx3.addEventListener('click', () => showPanel('panelEx3', btnEx3));
+
+            // --- ESTADO INICIAL ---
+            // Mostra o primeiro exercício (Aposentadoria) por padrão
+            showPanel('panelEx1', btnEx1);
+
+        });
+    </script>
+</body>
+</html>
